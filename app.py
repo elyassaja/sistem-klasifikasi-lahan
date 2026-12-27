@@ -79,7 +79,7 @@ st.set_page_config(
     page_title="Klasifikasi Kesesuaian Lahan",
     page_icon="🌾",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="collapsed",
 )
 
 
@@ -111,20 +111,21 @@ html, body, [class*="css"], .stApp, .stMarkdown, button, input, select, textarea
 header[data-testid="stHeader"] {{ background: transparent; }}
 .block-container {{ padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1240px; }}
 
-/* Sidebar */
-[data-testid="stSidebar"] {{ background: {C['padi_dark']}; }}
-[data-testid="stSidebar"] * {{ color: #E8F0E4; }}
-[data-testid="stSidebar"] .brand {{ font-weight: 800; font-size: 1.15rem; line-height: 1.3; color: #fff; margin: .2rem 0 .35rem; }}
-[data-testid="stSidebar"] .brand-sub {{ font-size: .85rem; color: #B9CDB3; line-height: 1.5; }}
-[data-testid="stSidebar"] [role="radiogroup"] label {{
-  padding: .55rem .75rem; border-radius: 10px; margin-bottom: .15rem; width: 100%;
+/* Navigasi atas */
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"] {{ display: none !important; }}
+.topbar {{ display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: .6rem; }}
+.topbar .brand {{ font-weight: 800; font-size: 1.1rem; color: {C['padi_dark']}; }}
+.topbar .brand-sub {{ font-size: .85rem; color: {C['muted']}; }}
+div[data-testid="stRadio"]:has(input[name*="nav"]) , .st-key-nav {{ margin-bottom: 1rem; }}
+.st-key-nav [role="radiogroup"] {{ gap: .35rem; flex-wrap: wrap; }}
+.st-key-nav [role="radiogroup"] label {{
+  background: #fff; border: 1px solid {C['line']}; border-radius: 999px; padding: .45rem .95rem; margin: 0;
 }}
-[data-testid="stSidebar"] [role="radiogroup"] label div:not(:has(p)) {{ display: none; }}
-[data-testid="stSidebar"] [role="radiogroup"] label:hover {{ background: rgba(255,255,255,.07); }}
-[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {{ background: rgba(255,255,255,.14); }}
-[data-testid="stSidebar"] [role="radiogroup"] label p {{ font-size: .95rem; font-weight: 600; }}
-[data-testid="stSidebar"] hr {{ border-color: rgba(255,255,255,.15); }}
-.side-foot {{ font-size: .8rem; color: #A9BFA2 !important; line-height: 1.6; }}
+.st-key-nav [role="radiogroup"] label div:not(:has(p)) {{ display: none; }}
+.st-key-nav [role="radiogroup"] label p {{ font-weight: 600; font-size: .92rem; color: {C['ink']}; }}
+.st-key-nav [role="radiogroup"] label:has(input:checked) {{ background: {C['padi_dark']}; border-color: {C['padi_dark']}; }}
+.st-key-nav [role="radiogroup"] label:has(input:checked) p {{ color: #fff; }}
+.foot {{ text-align: center; font-size: .8rem; color: {C['muted']}; margin-top: 2rem; }}
 
 /* Hero */
 .hero {{
@@ -196,6 +197,27 @@ header[data-testid="stHeader"] {{ background: transparent; }}
 .stTabs [data-baseweb="tab-list"] {{ gap: .3rem; }}
 .stTabs [data-baseweb="tab"] {{ font-weight: 600; }}
 h2, h3 {{ letter-spacing: -.01em; }}
+
+.mobile-only {{ display: none; }}
+
+/* HP dan layar kecil */
+@media (max-width: 640px) {{
+  .block-container {{ padding: 1rem .8rem 2rem; }}
+  .hero {{ padding: 1.3rem 1.2rem 1.2rem; border-radius: 14px; }}
+  .hero h1 {{ font-size: 1.4rem; }}
+  .hero p {{ font-size: .92rem; }}
+  .hero .facts {{ gap: 1rem; }}
+  .hero .fact b {{ font-size: 1rem; }}
+  .result-crop {{ font-size: 2rem; }}
+  .conf-num {{ font-size: 1.3rem; }}
+  .fit-table {{ font-size: .8rem; }}
+  .fit-table th, .fit-table td {{ padding: .4rem .25rem; }}
+  .st-key-nav [role="radiogroup"] {{ flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; }}
+  .st-key-nav [role="radiogroup"] label {{ white-space: nowrap; padding: .4rem .8rem; }}
+  .stat b {{ font-size: 1.3rem; }}
+  [data-testid="stNumberInput"] input {{ font-size: 16px; }}
+  .mobile-only {{ display: block; text-align: center; font-weight: 600; color: {C['padi']}; margin-top: .6rem; }}
+}}
 </style>
 """
 
@@ -272,16 +294,12 @@ def main():
     metrics, metadata = data["metrics"], data["metadata"]
     df = load_dataset()
 
-    with st.sidebar:
-        st.markdown('<div class="brand">🌾 Sistem Klasifikasi Lahan</div>'
-                    '<div class="brand-sub">Rekomendasi jenis tanaman untuk Kelompok Tani Berkah Petani Mandiri</div>',
-                    unsafe_allow_html=True)
-        st.divider()
-        page = st.radio("Menu", ["Prediksi tanaman", "Dataset", "Perbandingan model", "Tentang sistem"],
-                        label_visibility="collapsed")
-        st.divider()
-        st.markdown('<div class="side-foot">Skripsi S1 Informatika<br>Universitas AMIKOM Yogyakarta<br>'
-                    'Elyas Subastiyan</div>', unsafe_allow_html=True)
+    # Navigasi atas (menggantikan sidebar, nyaman di laptop maupun HP)
+    st.markdown('<div class="topbar"><div class="brand">🌾 Sistem Klasifikasi Lahan</div>'
+                '<div class="brand-sub">Kelompok Tani Berkah Petani Mandiri, Borobudur</div></div>',
+                unsafe_allow_html=True)
+    page = st.radio("Menu", ["Prediksi tanaman", "Dataset", "Perbandingan model", "Tentang sistem"],
+                    horizontal=True, label_visibility="collapsed", key="nav")
 
     if page == "Prediksi tanaman":
         render_prediction_page(models, metrics, metadata, df)
@@ -291,6 +309,9 @@ def main():
         render_comparison_page(metrics, metadata)
     else:
         render_about_page(metrics, metadata)
+
+    st.markdown('<div class="foot">Skripsi S1 Informatika, Universitas AMIKOM Yogyakarta. Elyas Subastiyan, 2026.</div>',
+                unsafe_allow_html=True)
 
 
 def apply_preset():
@@ -334,8 +355,9 @@ def render_prediction_page(models, metrics, metadata, df):
             st.selectbox("Isi otomatis dari", options, key="preset", on_change=apply_preset)
 
             st.markdown('<span class="group-chip tanah">● Kondisi tanah</span>', unsafe_allow_html=True)
-            a, b = st.columns(2)
             for i, k in enumerate(["N", "P", "K", "ph"]):
+                if i % 2 == 0:
+                    a, b = st.columns(2)
                 label, unit, lo, hi, step, _ = PARAMS[k]
                 with (a if i % 2 == 0 else b):
                     st.number_input(f"{label}{f' ({unit})' if unit else ''}", min_value=lo, max_value=hi,
@@ -343,8 +365,9 @@ def render_prediction_page(models, metrics, metadata, df):
                                     help=f"Rentang {fmt(lo, step)}–{fmt(hi, step)}")
 
             st.markdown('<span class="group-chip iklim">● Iklim</span>', unsafe_allow_html=True)
-            a, b = st.columns(2)
             for i, k in enumerate(["temperature", "humidity", "rainfall"]):
+                if i % 2 == 0:
+                    a, b = st.columns(2)
                 label, unit, lo, hi, step, _ = PARAMS[k]
                 hint = "Rata-rata curah hujan bulanan" if k == "rainfall" else f"Rentang {fmt(lo, step)}–{fmt(hi, step)}"
                 with (a if i % 2 == 0 else b):
@@ -358,6 +381,8 @@ def render_prediction_page(models, metrics, metadata, df):
                 proba = model.predict_proba(X)[0]
                 order = np.argsort(proba)[::-1][:3]
                 st.session_state["result"] = dict(vals=vals, top=[(model.classes_[i], float(proba[i])) for i in order])
+            if st.session_state.get("result"):
+                st.markdown('<div class="mobile-only">Hasil rekomendasi ada di bawah ↓</div>', unsafe_allow_html=True)
 
     with col_result:
         with st.container(border=True):
@@ -430,8 +455,8 @@ def render_result(res, q):
         f'<p class="card-title" style="margin-top:1.1rem">Kecocokan dengan kisaran {translate_crop(crop).lower()}</p>'
         f'<p class="card-sub" style="margin-bottom:.2rem">Kisaran umum = persentil 5–95 tanaman ini pada dataset. '
         f'{"Semua parameter berada dalam kisaran." if n_out == 0 else f"{n_out} parameter berada di luar kisaran."}</p>'
-        f'<table class="fit-table"><tr><th>Parameter</th><th>Lahan Anda</th><th>Kisaran umum</th><th>Status</th></tr>'
-        f'{body}</table>',
+        f'<div style="overflow-x:auto"><table class="fit-table"><tr><th>Parameter</th><th>Lahan Anda</th><th>Kisaran umum</th><th>Status</th></tr>'
+        f'{body}</table></div>',
         unsafe_allow_html=True,
     )
     if res["vals"]["rainfall"] < 20.21:
