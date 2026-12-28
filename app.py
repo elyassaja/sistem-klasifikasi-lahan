@@ -25,21 +25,18 @@ DATA_PATH = BASE_DIR / "data" / "Crop_recommendation.csv"
 # Warna & tipografi
 # ----------------------------------------------------------------------
 C = {
-    "bg": "#F4F7F2",
-    "ink": "#1D2B22",
-    "muted": "#5F6E64",
-    "line": "#D6E0D2",
-    "padi": "#2F6B3A",
-    "padi_dark": "#1F4D2B",
-    "padi_soft": "#E3EEDD",
-    "tanah": "#7A5236",
-    "tanah_soft": "#F2E8DF",
-    "hujan": "#2F6585",
-    "hujan_soft": "#E2EDF3",
-    "warn": "#A2671C",
-    "warn_soft": "#FBF0DC",
+    "bg": "#F4F6F8",
+    "ink": "#212529",
+    "muted": "#6C757D",
+    "line": "#DEE2E6",
+    "panel_head": "#F8F9FA",
+    "primary": "#2E7D32",
+    "primary_dark": "#1B5E20",
+    "tanah": "#8D6E63",
+    "hujan": "#1E88E5",
 }
-FONT = "Plus Jakarta Sans"
+FONT_STACK = "'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+FONT = "Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
 
 CROP_TRANSLATION = {
     "rice": "Padi", "maize": "Jagung", "chickpea": "Kacang Arab",
@@ -86,137 +83,100 @@ st.set_page_config(
 # ----------------------------------------------------------------------
 # Gaya
 # ----------------------------------------------------------------------
-CONTOUR_SVG = (
-    "data:image/svg+xml;utf8,"
-    "<svg xmlns='http://www.w3.org/2000/svg' width='900' height='220' viewBox='0 0 900 220'>"
-    "<g fill='none' stroke='%23ffffff' stroke-opacity='0.13' stroke-width='1.2'>"
-    "<path d='M0 170 C120 120 220 150 330 105 S540 40 650 90 S820 150 900 110'/>"
-    "<path d='M0 190 C130 145 230 172 340 128 S545 66 655 112 S825 170 900 135'/>"
-    "<path d='M0 210 C140 168 240 195 350 152 S550 92 660 136 S830 190 900 160'/>"
-    "<path d='M60 150 C160 100 250 125 345 82 S530 18 640 66 S800 120 900 84'/>"
-    "<path d='M150 132 C230 88 300 104 370 64 S520 -4 630 42 S780 96 900 60'/>"
-    "<path d='M260 118 C320 84 370 90 410 50 S520 -18 610 22 S760 74 900 38'/>"
-    "</g></svg>"
-)
-
 CSS = f"""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-
 html, body, [class*="css"], .stApp, .stMarkdown, button, input, select, textarea {{
-  font-family: '{FONT}', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family: {FONT_STACK};
 }}
 .stApp {{ background: {C['bg']}; color: {C['ink']}; }}
 #MainMenu, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] {{ visibility: hidden; height: 0; }}
-header[data-testid="stHeader"] {{ background: transparent; }}
-.block-container {{ padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1240px; }}
-
-/* Navigasi atas */
+header[data-testid="stHeader"] {{ display: none; }}
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stExpandSidebarButton"] {{ display: none !important; }}
-.topbar {{ display: flex; align-items: baseline; gap: .8rem; flex-wrap: wrap; margin-bottom: .6rem; }}
-.topbar .brand {{ font-weight: 800; font-size: 1.1rem; color: {C['padi_dark']}; }}
-.topbar .brand-sub {{ font-size: .85rem; color: {C['muted']}; }}
-div[data-testid="stRadio"]:has(input[name*="nav"]) , .st-key-nav {{ margin-bottom: 1rem; }}
-.st-key-nav [role="radiogroup"] {{ gap: .35rem; flex-wrap: wrap; }}
-.st-key-nav [role="radiogroup"] label {{
-  background: #fff; border: 1px solid {C['line']}; border-radius: 999px; padding: .45rem .95rem; margin: 0;
-}}
+.block-container {{ padding-top: 0; padding-bottom: 2rem; max-width: 1200px; }}
+
+/* Navbar */
+.navbar {{ background: {C['primary']}; color: #fff; padding: .75rem 0; display: flex;
+  box-shadow: 0 0 0 100vmax {C['primary']}; clip-path: inset(0 -100vmax);
+  align-items: center; justify-content: space-between; gap: 1rem; }}
+.navbar .title {{ font-weight: 700; font-size: 1.05rem; letter-spacing: .01em; }}
+.navbar .inst {{ font-size: .82rem; opacity: .85; }}
+.st-key-nav {{ background: #fff; margin-bottom: 1.2rem; box-shadow: 0 0 0 100vmax #fff, 0 1px 0 100vmax {C['line']};
+  clip-path: inset(0 -100vmax -1px); }}
+.st-key-nav [role="radiogroup"] {{ gap: 0; flex-wrap: wrap; }}
+.st-key-nav [role="radiogroup"] label {{ padding: .7rem 1rem; margin: 0; border-bottom: 3px solid transparent; border-radius: 0; }}
 .st-key-nav [role="radiogroup"] label div:not(:has(p)) {{ display: none; }}
-.st-key-nav [role="radiogroup"] label p {{ font-weight: 600; font-size: .92rem; color: {C['ink']}; }}
-.st-key-nav [role="radiogroup"] label:has(input:checked) {{ background: {C['padi_dark']}; border-color: {C['padi_dark']}; }}
-.st-key-nav [role="radiogroup"] label:has(input:checked) p {{ color: #fff; }}
-.foot {{ text-align: center; font-size: .8rem; color: {C['muted']}; margin-top: 2rem; }}
+.st-key-nav [role="radiogroup"] label p {{ font-size: .93rem; color: {C['muted']}; font-weight: 500; }}
+.st-key-nav [role="radiogroup"] label:hover p {{ color: {C['primary']}; }}
+.st-key-nav [role="radiogroup"] label:has(input:checked) {{ border-bottom-color: {C['primary']}; }}
+.st-key-nav [role="radiogroup"] label:has(input:checked) p {{ color: {C['primary']}; font-weight: 600; }}
 
-/* Hero */
-.hero {{
-  background: {C['padi_dark']} url("{CONTOUR_SVG}") no-repeat right bottom / cover;
-  border-radius: 18px; padding: 1.9rem 2.1rem 1.7rem; color: #fff; margin-bottom: 1.4rem;
-}}
-.hero h1 {{ font-size: 1.85rem; font-weight: 800; letter-spacing: -.02em; margin: 0 0 .4rem; color: #fff; line-height: 1.2; }}
-.hero p {{ margin: 0; color: #CFE0C9; font-size: 1rem; max-width: 62ch; line-height: 1.6; }}
-.hero .facts {{ display: flex; gap: 1.6rem; margin-top: 1.1rem; flex-wrap: wrap; }}
-.hero .fact b {{ display: block; font-size: 1.15rem; font-weight: 700; color: #fff; }}
-.hero .fact span {{ font-size: .8rem; color: #B9CDB3; }}
+/* Judul halaman */
+.crumb {{ font-size: .82rem; color: {C['muted']}; margin-bottom: .2rem; }}
+.page-title {{ font-size: 1.45rem; font-weight: 700; margin: 0 0 .25rem; color: {C['ink']}; }}
+.page-desc {{ font-size: .92rem; color: {C['muted']}; margin: 0 0 1.1rem; max-width: 75ch; }}
 
-/* Kartu */
-.card-title {{ font-weight: 700; font-size: 1.05rem; color: {C['ink']}; margin: 0 0 .2rem; }}
-.card-sub {{ font-size: .86rem; color: {C['muted']}; margin: 0 0 .9rem; line-height: 1.5; }}
+/* Panel */
 [data-testid="stVerticalBlockBorderWrapper"]:has(.card-title),
 [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .card-title) {{
-  background: #fff; border-color: {C['line']} !important; border-radius: 16px !important;
+  background: #fff; border-color: {C['line']} !important; border-radius: 6px !important;
+  box-shadow: 0 1px 2px rgba(16,24,40,.04);
 }}
-
-.group-chip {{ display: inline-flex; align-items: center; gap: .45rem; font-size: .82rem; font-weight: 700;
-  padding: .28rem .7rem; border-radius: 999px; margin: .4rem 0 .5rem; }}
-.group-chip.tanah {{ background: {C['tanah_soft']}; color: {C['tanah']}; }}
-.group-chip.iklim {{ background: {C['hujan_soft']}; color: {C['hujan']}; }}
+.card-title {{ font-weight: 600; font-size: .98rem; color: {C['ink']}; background: {C['panel_head']};
+  border-bottom: 1px solid {C['line']}; margin: -15px 0 .9rem -15px !important; width: calc(100% + 30px);
+  padding: .7rem 15px; border-radius: 6px 6px 0 0; }}
+.card-sub {{ font-size: .86rem; color: {C['muted']}; margin: 0 0 .8rem; line-height: 1.5; }}
+.legend {{ font-size: .84rem; font-weight: 600; color: {C['ink']}; border-bottom: 1px solid {C['line']};
+  padding-bottom: .3rem; margin: .7rem 0 .4rem; }}
 
 /* Input */
-[data-testid="stNumberInput"] [data-baseweb="input"], [data-baseweb="select"] > div {{ background: #fff !important; border: 1px solid {C['line']} !important; border-radius: 10px !important; }}
-[data-testid="stNumberInput"] input {{ background: #fff !important; font-variant-numeric: tabular-nums; font-weight: 600; }}
-[data-testid="stNumberInput"] label p {{ font-weight: 600; font-size: .88rem; color: {C['ink']}; }}
-.stButton > button[kind="primary"], .stFormSubmitButton > button {{
-  background: {C['padi']}; border: 0; border-radius: 12px; font-weight: 700; padding: .7rem 1rem; font-size: 1rem;
-}}
-.stButton > button[kind="primary"]:hover, .stFormSubmitButton > button:hover {{ background: {C['padi_dark']}; }}
-.stButton > button:focus-visible, input:focus-visible {{ outline: 3px solid #9CC79A !important; outline-offset: 2px; }}
+[data-testid="stNumberInput"] input {{ font-variant-numeric: tabular-nums; }}
+[data-testid="stNumberInput"] label p, [data-testid="stSelectbox"] label p {{ font-size: .86rem; color: {C['ink']}; }}
+.stButton > button {{ border-radius: 4px; font-weight: 500; }}
+.stButton > button[kind="primary"] {{ background: {C['primary']}; border-color: {C['primary']}; }}
+.stButton > button[kind="primary"]:hover {{ background: {C['primary_dark']}; border-color: {C['primary_dark']}; }}
 
 /* Hasil */
-.result-crop {{ font-size: 2.6rem; font-weight: 800; letter-spacing: -.03em; color: {C['padi_dark']}; line-height: 1.05; margin: .1rem 0 .5rem; }}
-.result-label {{ font-size: .86rem; color: {C['muted']}; font-weight: 600; }}
-.conf {{ display: flex; align-items: center; gap: .9rem; margin: .4rem 0 .3rem; }}
-.conf-num {{ font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }}
-.badge {{ font-size: .8rem; font-weight: 700; padding: .25rem .65rem; border-radius: 999px; }}
-.badge.tinggi {{ background: {C['padi_soft']}; color: {C['padi_dark']}; }}
-.badge.sedang {{ background: {C['hujan_soft']}; color: {C['hujan']}; }}
-.badge.rendah {{ background: {C['warn_soft']}; color: {C['warn']}; }}
-.conf-note {{ font-size: .88rem; color: {C['muted']}; line-height: 1.55; margin-bottom: 1rem; }}
+.alert {{ border: 1px solid; border-radius: 4px; padding: .8rem 1rem; margin-bottom: .9rem; font-size: .92rem; line-height: 1.5; }}
+.alert.success {{ background: #EAF4EC; border-color: #BFDCC6; color: #1E4D2B; }}
+.alert.info {{ background: #EAF1F8; border-color: #BCD3EA; color: #1F3F5E; }}
+.alert.warning {{ background: #FFF6E0; border-color: #F0D9A0; color: #6B4A0E; }}
+.alert b.crop {{ font-size: 1.25rem; }}
+.badge {{ display: inline-block; font-size: .75rem; font-weight: 600; padding: .15rem .45rem; border-radius: 3px; color: #fff; vertical-align: middle; }}
+.badge.tinggi {{ background: {C['primary']}; }}
+.badge.sedang {{ background: #2F6E9E; }}
+.badge.rendah {{ background: #B7791F; }}
 
-.rank {{ display: grid; grid-template-columns: 1.6rem 1fr 3.6rem; align-items: center; gap: .6rem; margin: .45rem 0; }}
-.rank .no {{ font-weight: 700; color: {C['muted']}; font-size: .9rem; }}
-.rank .name {{ font-weight: 600; font-size: .95rem; }}
-.rank .bar {{ height: 8px; background: {C['padi_soft']}; border-radius: 99px; margin-top: .3rem; overflow: hidden; }}
-.rank .bar i {{ display: block; height: 100%; background: {C['padi']}; border-radius: 99px; }}
-.rank .pct {{ text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }}
+.tbl {{ width: 100%; border-collapse: collapse; font-size: .87rem; margin: .2rem 0 .9rem; }}
+.tbl th {{ text-align: left; background: {C['panel_head']}; color: {C['ink']}; font-weight: 600; padding: .5rem .55rem; border: 1px solid {C['line']}; }}
+.tbl td {{ padding: .5rem .55rem; border: 1px solid {C['line']}; font-variant-numeric: tabular-nums; vertical-align: middle; }}
+.tbl td.num {{ text-align: right; }}
+.progress {{ height: 8px; background: #E9ECEF; border-radius: 4px; overflow: hidden; min-width: 80px; }}
+.progress i {{ display: block; height: 100%; background: {C['primary']}; }}
+.ok {{ color: {C['primary']}; font-weight: 600; }}
+.out {{ color: #B7791F; font-weight: 600; }}
+.subhead {{ font-weight: 600; font-size: .9rem; margin: .4rem 0 .3rem; }}
+.empty {{ color: {C['muted']}; font-size: .9rem; padding: 1.4rem .2rem; }}
 
-.fit-table {{ width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: .3rem; }}
-.fit-table th {{ text-align: left; color: {C['muted']}; font-weight: 600; padding: .45rem .4rem; border-bottom: 1px solid {C['line']}; }}
-.fit-table td {{ padding: .5rem .4rem; border-bottom: 1px solid #EEF2EC; font-variant-numeric: tabular-nums; }}
-.ok {{ color: {C['padi']}; font-weight: 700; }}
-.out {{ color: {C['warn']}; font-weight: 700; }}
+/* Kotak statistik */
+.stat {{ background: #fff; border: 1px solid {C['line']}; border-left: 4px solid {C['primary']}; border-radius: 4px; padding: .8rem 1rem; }}
+.stat span {{ display: block; font-size: .8rem; color: {C['muted']}; }}
+.stat b {{ display: block; font-size: 1.35rem; font-weight: 700; color: {C['ink']}; font-variant-numeric: tabular-nums; }}
+.src {{ font-size: .88rem; line-height: 1.55; }}
+.src b {{ display: block; }}
 
-.empty {{ text-align: center; padding: 2.6rem 1rem; color: {C['muted']}; }}
-.empty b {{ display: block; color: {C['ink']}; font-size: 1.05rem; margin-bottom: .35rem; }}
-.note {{ background: {C['warn_soft']}; color: #6B4512; border-radius: 12px; padding: .7rem .9rem; font-size: .86rem; line-height: 1.5; margin-top: .6rem; }}
-
-/* Statistik kecil */
-.stat {{ background: #fff; border: 1px solid {C['line']}; border-radius: 14px; padding: 1rem 1.1rem; }}
-.stat b {{ display: block; font-size: 1.6rem; font-weight: 800; color: {C['padi_dark']}; font-variant-numeric: tabular-nums; }}
-.stat span {{ font-size: .85rem; color: {C['muted']}; }}
-
-.stTabs [data-baseweb="tab-list"] {{ gap: .3rem; }}
-.stTabs [data-baseweb="tab"] {{ font-weight: 600; }}
-h2, h3 {{ letter-spacing: -.01em; }}
-
+.foot {{ border-top: 1px solid {C['line']}; margin-top: 2rem; padding-top: .9rem; font-size: .8rem; color: {C['muted']}; text-align: center; }}
 .mobile-only {{ display: none; }}
 
-/* HP dan layar kecil */
 @media (max-width: 640px) {{
-  .block-container {{ padding: 1rem .8rem 2rem; }}
-  .hero {{ padding: 1.3rem 1.2rem 1.2rem; border-radius: 14px; }}
-  .hero h1 {{ font-size: 1.4rem; }}
-  .hero p {{ font-size: .92rem; }}
-  .hero .facts {{ gap: 1rem; }}
-  .hero .fact b {{ font-size: 1rem; }}
-  .result-crop {{ font-size: 2rem; }}
-  .conf-num {{ font-size: 1.3rem; }}
-  .fit-table {{ font-size: .8rem; }}
-  .fit-table th, .fit-table td {{ padding: .4rem .25rem; }}
-  .st-key-nav [role="radiogroup"] {{ flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; }}
-  .st-key-nav [role="radiogroup"] label {{ white-space: nowrap; padding: .4rem .8rem; }}
-  .stat b {{ font-size: 1.3rem; }}
+  .block-container {{ padding: 0 .8rem 1.5rem; }}
+  .navbar {{ flex-direction: column; align-items: flex-start; gap: .1rem; }}
+  .st-key-nav [role="radiogroup"] {{ flex-wrap: nowrap; overflow-x: auto; }}
+  .st-key-nav [role="radiogroup"] label {{ white-space: nowrap; padding: .6rem .75rem; }}
+  .page-title {{ font-size: 1.2rem; }}
+  .tbl {{ font-size: .8rem; }}
+  .tbl th, .tbl td {{ padding: .4rem .35rem; }}
   [data-testid="stNumberInput"] input {{ font-size: 16px; }}
-  .mobile-only {{ display: block; text-align: center; font-weight: 600; color: {C['padi']}; margin-top: .6rem; }}
+  .mobile-only {{ display: block; text-align: center; font-size: .88rem; color: {C['primary']}; margin-top: .5rem; }}
 }}
 </style>
 """
@@ -224,13 +184,13 @@ h2, h3 {{ letter-spacing: -.01em; }}
 
 def plot_style(fig, height=360):
     fig.update_layout(
-        height=height, font=dict(family=f"{FONT}, Segoe UI, Arial, sans-serif", color=C["ink"], size=13),
+        height=height, font=dict(family=FONT, color=C["ink"], size=12),
         paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
         margin=dict(l=10, r=20, t=20, b=10),
         hoverlabel=dict(font_family=FONT),
     )
-    fig.update_xaxes(gridcolor="#E4EBE1", zeroline=False)
-    fig.update_yaxes(gridcolor="#E4EBE1", zeroline=False)
+    fig.update_xaxes(gridcolor="#E9ECEF", zeroline=False)
+    fig.update_yaxes(gridcolor="#E9ECEF", zeroline=False)
     return fig
 
 
@@ -275,13 +235,9 @@ def fmt(v, step):
     return f"{v:.0f}" if step >= 1 else f"{v:.1f}".replace(".", ",")
 
 
-def page_header(title, text, facts=None):
-    facts_html = ""
-    if facts:
-        facts_html = '<div class="facts">' + "".join(
-            f'<div class="fact"><b>{v}</b><span>{k}</span></div>' for k, v in facts
-        ) + "</div>"
-    st.markdown(f'<div class="hero"><h1>{title}</h1><p>{text}</p>{facts_html}</div>', unsafe_allow_html=True)
+def page_header(crumb, title, text):
+    st.markdown(f'<div class="crumb">Beranda / {crumb}</div><div class="page-title">{title}</div>'
+                f'<p class="page-desc">{text}</p>', unsafe_allow_html=True)
 
 
 # ----------------------------------------------------------------------
@@ -295,8 +251,8 @@ def main():
     df = load_dataset()
 
     # Navigasi atas (menggantikan sidebar, nyaman di laptop maupun HP)
-    st.markdown('<div class="topbar"><div class="brand">🌾 Sistem Klasifikasi Lahan</div>'
-                '<div class="brand-sub">Kelompok Tani Berkah Petani Mandiri, Borobudur</div></div>',
+    st.markdown('<div class="navbar"><div class="title">Sistem Klasifikasi Kesesuaian Lahan</div>'
+                '<div class="inst">Kelompok Tani Berkah Petani Mandiri, Kecamatan Borobudur</div></div>',
                 unsafe_allow_html=True)
     page = st.radio("Menu", ["Prediksi tanaman", "Dataset", "Perbandingan model", "Tentang sistem"],
                     horizontal=True, label_visibility="collapsed", key="nav")
@@ -310,7 +266,8 @@ def main():
     else:
         render_about_page(metrics, metadata)
 
-    st.markdown('<div class="foot">Skripsi S1 Informatika, Universitas AMIKOM Yogyakarta. Elyas Subastiyan, 2026.</div>',
+    st.markdown('<div class="foot">Sistem Klasifikasi Kesesuaian Lahan untuk Rekomendasi Jenis Tanaman. '
+                'Skripsi S1 Informatika, Universitas AMIKOM Yogyakarta, 2026.</div>',
                 unsafe_allow_html=True)
 
 
@@ -329,32 +286,31 @@ def apply_preset():
     st.session_state.pop("result", None)
 
 
+def reset_form():
+    for k in FEATURE_ORDER:
+        st.session_state[f"in_{k}"] = float(LAHAN_BPM["Titik 1 (sawah utara)"][k])
+    st.session_state["preset"] = "—"
+    st.session_state.pop("result", None)
+
+
 def render_prediction_page(models, metrics, metadata, df):
-    rf = metrics["random_forest"]
-    page_header(
-        "Rekomendasi jenis tanaman",
-        "Masukkan hasil uji tanah dan data iklim lahan. Sistem memperkirakan tanaman yang paling sesuai "
-        "menggunakan model Random Forest.",
-        facts=[("akurasi pada data uji", f"{rf['accuracy']:.2f}%".replace(".", ",")),
-               ("jenis tanaman", "22"), ("parameter lahan", "7")],
-    )
+    page_header("Prediksi Tanaman", "Prediksi jenis tanaman",
+                "Isi data hasil uji tanah dan data iklim lahan, lalu tekan Prediksi. Sistem menampilkan jenis "
+                "tanaman yang paling sesuai menurut model Random Forest beserta probabilitasnya.")
     q, med = crop_ranges(df)
     st.session_state["_medians"] = med
-
-    for k, (_, _, lo, hi, step, _) in PARAMS.items():
+    for k in FEATURE_ORDER:
         st.session_state.setdefault(f"in_{k}", float(LAHAN_BPM["Titik 1 (sawah utara)"][k]))
 
-    col_form, col_result = st.columns([1, 1.15], gap="large")
+    col_form, col_result = st.columns([1, 1.2], gap="medium")
 
     with col_form:
         with st.container(border=True):
-            st.markdown('<p class="card-title">Data lahan</p>'
-                        '<p class="card-sub">Pilih data yang sudah ada untuk mengisi otomatis, atau ketik nilainya sendiri.</p>',
-                        unsafe_allow_html=True)
+            st.markdown('<p class="card-title">Form input data lahan</p>', unsafe_allow_html=True)
             options = ["—"] + list(LAHAN_BPM) + [f"Contoh {translate_crop(c).lower()}" for c in CONTOH_TANAMAN]
-            st.selectbox("Isi otomatis dari", options, key="preset", on_change=apply_preset)
+            st.selectbox("Gunakan data tersimpan (opsional)", options, key="preset", on_change=apply_preset)
 
-            st.markdown('<span class="group-chip tanah">● Kondisi tanah</span>', unsafe_allow_html=True)
+            st.markdown('<div class="legend">Data tanah</div>', unsafe_allow_html=True)
             for i, k in enumerate(["N", "P", "K", "ph"]):
                 if i % 2 == 0:
                     a, b = st.columns(2)
@@ -364,7 +320,7 @@ def render_prediction_page(models, metrics, metadata, df):
                                     step=step, key=f"in_{k}", format="%.0f" if step >= 1 else "%.1f",
                                     help=f"Rentang {fmt(lo, step)}–{fmt(hi, step)}")
 
-            st.markdown('<span class="group-chip iklim">● Iklim</span>', unsafe_allow_html=True)
+            st.markdown('<div class="legend">Data iklim</div>', unsafe_allow_html=True)
             for i, k in enumerate(["temperature", "humidity", "rainfall"]):
                 if i % 2 == 0:
                     a, b = st.columns(2)
@@ -374,7 +330,10 @@ def render_prediction_page(models, metrics, metadata, df):
                     st.number_input(f"{label} ({unit})", min_value=lo, max_value=hi, step=step,
                                     key=f"in_{k}", format="%.1f", help=hint)
 
-            if st.button("Tampilkan rekomendasi", type="primary", use_container_width=True):
+            b1, b2 = st.columns([2, 1])
+            run = b1.button("Prediksi", type="primary", use_container_width=True)
+            b2.button("Reset", use_container_width=True, on_click=reset_form)
+            if run:
                 vals = {k: st.session_state[f"in_{k}"] for k in FEATURE_ORDER}
                 X = pd.DataFrame([[vals[k] for k in metadata["feature_names"]]], columns=metadata["feature_names"])
                 model = models["random_forest"]
@@ -382,91 +341,81 @@ def render_prediction_page(models, metrics, metadata, df):
                 order = np.argsort(proba)[::-1][:3]
                 st.session_state["result"] = dict(vals=vals, top=[(model.classes_[i], float(proba[i])) for i in order])
             if st.session_state.get("result"):
-                st.markdown('<div class="mobile-only">Hasil rekomendasi ada di bawah ↓</div>', unsafe_allow_html=True)
+                st.markdown('<div class="mobile-only">Hasil prediksi ada di bawah ↓</div>', unsafe_allow_html=True)
 
     with col_result:
         with st.container(border=True):
-            st.markdown('<p class="card-title">Hasil rekomendasi</p>', unsafe_allow_html=True)
+            st.markdown('<p class="card-title">Hasil prediksi</p>', unsafe_allow_html=True)
             res = st.session_state.get("result")
             if not res:
-                st.markdown('<div class="empty"><b>Belum ada hasil</b>Isi data lahan di sebelah kiri, lalu pilih '
-                            '<i>Tampilkan rekomendasi</i>.</div>', unsafe_allow_html=True)
+                st.markdown('<div class="empty">Belum ada hasil. Isi form data lahan, lalu tekan <b>Prediksi</b>.</div>',
+                            unsafe_allow_html=True)
             else:
                 render_result(res, q)
 
     with st.container(border=True):
-        st.markdown('<p class="card-title">Parameter yang paling menentukan hasil</p>'
-                    '<p class="card-sub">Feature importance model Random Forest. Semakin panjang batang, semakin besar '
-                    'pengaruh parameter terhadap rekomendasi.</p>', unsafe_allow_html=True)
+        st.markdown('<p class="card-title">Feature importance</p>'
+                    '<p class="card-sub">Besarnya pengaruh setiap parameter terhadap hasil prediksi model Random Forest.</p>',
+                    unsafe_allow_html=True)
         fi = pd.DataFrame(metadata["feature_importance"]).sort_values("importance")
-        group_color = {k: (C["tanah"] if PARAMS[k][5] == "tanah" else C["hujan"]) for k in PARAMS}
         fig = go.Figure(go.Bar(
             x=fi["importance"], y=[PARAMS[f][0] for f in fi["feature"]], orientation="h",
-            marker_color=[group_color[f] for f in fi["feature"]],
-            text=[f"{v:.1f}%".replace(".", ",") for v in fi["importance"]], textposition="outside",
-            hovertemplate="%{y}: %{x:.2f}%<extra></extra>",
+            marker_color=C["primary"],
+            text=[f"{v:.2f}%".replace(".", ",") for v in fi["importance"]], textposition="outside",
+            hovertemplate="%{y}: %{x:.2f}%<extra></extra>", cliponaxis=False,
         ))
-        fig.update_xaxes(title="Tingkat kepentingan (%)", range=[0, fi["importance"].max() * 1.18])
-        st.plotly_chart(plot_style(fig, 320), use_container_width=True, config={"displayModeBar": False})
-        st.markdown(f'<span class="group-chip tanah">● Parameter tanah</span>&nbsp; '
-                    f'<span class="group-chip iklim">● Parameter iklim</span>', unsafe_allow_html=True)
+        fig.update_xaxes(title="Tingkat kepentingan (%)", range=[0, fi["importance"].max() * 1.3])
+        st.plotly_chart(plot_style(fig, 300), use_container_width=True, config={"displayModeBar": False})
+
+
+def pct(v):
+    return f"{v * 100:.1f}%".replace(".", ",")
 
 
 def render_result(res, q):
     crop, p = res["top"][0]
-    pct = p * 100
-    if pct >= 70:
-        level, note = "tinggi", "Model sangat yakin. Kondisi lahan sangat mirip dengan data tanaman ini."
-    elif pct >= 40:
-        level, note = "sedang", "Model cukup yakin, tetapi beberapa tanaman lain juga mungkin sesuai."
+    if p >= 0.70:
+        level, note = "tinggi", "Kondisi lahan sangat mirip dengan data tanaman ini."
+    elif p >= 0.40:
+        level, note = "sedang", "Beberapa tanaman lain juga memiliki peluang yang cukup besar."
     else:
-        level, note = "rendah", ("Kondisi lahan mirip dengan beberapa tanaman sekaligus. Pertimbangkan juga tanaman "
-                                 "lain di daftar dan pengalaman petani setempat.")
-
+        level, note = "rendah", ("Peluang tersebar pada beberapa tanaman. Pertimbangkan juga tanaman lain pada tabel "
+                                 "dan pengalaman petani setempat.")
+    box = "success" if level == "tinggi" else ("info" if level == "sedang" else "warning")
     st.markdown(
-        f'<div class="result-label">Tanaman yang paling sesuai</div>'
-        f'<div class="result-crop">{translate_crop(crop)}</div>'
-        f'<div class="conf"><span class="conf-num">{pct:.1f}%</span>'
-        f'<span class="badge {level}">Keyakinan {level}</span></div>'
-        f'<div class="conf-note">{note}</div>'.replace(f"{pct:.1f}%", f"{pct:.1f}%".replace(".", ",")),
-        unsafe_allow_html=True,
-    )
+        f'<div class="alert {box}">Rekomendasi tanaman: <b class="crop">{translate_crop(crop)}</b><br>'
+        f'Probabilitas {pct(p)} &nbsp;<span class="badge {level}">Keyakinan {level}</span><br>{note}</div>',
+        unsafe_allow_html=True)
 
     rows = "".join(
-        f'<div class="rank"><span class="no">{i}</span><div><div class="name">{translate_crop(c)}</div>'
-        f'<div class="bar"><i style="width:{max(v*100, 1):.1f}%"></i></div></div>'
-        f'<span class="pct">{v*100:.1f}%</span></div>'.replace(f"{v*100:.1f}%</span>", f"{v*100:.1f}%</span>".replace(".", ","))
-        for i, (c, v) in enumerate(res["top"], 1)
-    )
-    st.markdown(f'<p class="card-title" style="margin-top:.4rem">Tiga tanaman teratas</p>{rows}', unsafe_allow_html=True)
+        f'<tr><td>{i}</td><td>{translate_crop(c)}</td><td class="num">{pct(v)}</td>'
+        f'<td><div class="progress"><i style="width:{max(v*100, 1):.1f}%"></i></div></td></tr>'
+        for i, (c, v) in enumerate(res["top"], 1))
+    st.markdown('<div class="subhead">Tiga tanaman dengan probabilitas tertinggi</div>'
+                '<div style="overflow-x:auto"><table class="tbl"><tr><th style="width:2.5rem">No</th><th>Tanaman</th>'
+                f'<th style="width:6rem">Probabilitas</th><th></th></tr>{rows}</table></div>', unsafe_allow_html=True)
 
     lo, hi = q.loc[(crop, 0.05)], q.loc[(crop, 0.95)]
-    body, n_out = "", 0
+    body = ""
     for k in ["N", "P", "K", "ph", "temperature", "humidity", "rainfall"]:
         label, unit, _, _, step, _ = PARAMS[k]
         v = res["vals"][k]
-        inside = lo[k] <= v <= hi[k]
-        n_out += not inside
-        status = '<span class="ok">✓ Sesuai</span>' if inside else (
-            '<span class="out">↓ Di bawah</span>' if v < lo[k] else '<span class="out">↑ Di atas</span>')
-        body += (f"<tr><td>{label}</td><td>{fmt(v, step)} {unit}</td>"
-                 f"<td>{fmt(lo[k], step)}–{fmt(hi[k], step)} {unit}</td><td>{status}</td></tr>")
-    st.markdown(
-        f'<p class="card-title" style="margin-top:1.1rem">Kecocokan dengan kisaran {translate_crop(crop).lower()}</p>'
-        f'<p class="card-sub" style="margin-bottom:.2rem">Kisaran umum = persentil 5–95 tanaman ini pada dataset. '
-        f'{"Semua parameter berada dalam kisaran." if n_out == 0 else f"{n_out} parameter berada di luar kisaran."}</p>'
-        f'<div style="overflow-x:auto"><table class="fit-table"><tr><th>Parameter</th><th>Lahan Anda</th><th>Kisaran umum</th><th>Status</th></tr>'
-        f'{body}</table></div>',
-        unsafe_allow_html=True,
-    )
+        status = ('<span class="ok">Sesuai</span>' if lo[k] <= v <= hi[k] else
+                  '<span class="out">Di bawah kisaran</span>' if v < lo[k] else '<span class="out">Di atas kisaran</span>')
+        body += (f"<tr><td>{label}</td><td class='num'>{fmt(v, step)} {unit}</td>"
+                 f"<td class='num'>{fmt(lo[k], step)}–{fmt(hi[k], step)} {unit}</td><td>{status}</td></tr>")
+    st.markdown(f'<div class="subhead">Perbandingan data lahan dengan kisaran umum {translate_crop(crop).lower()}</div>'
+                '<div style="overflow-x:auto"><table class="tbl"><tr><th>Parameter</th><th>Data lahan</th>'
+                f'<th>Kisaran umum*</th><th>Status</th></tr>{body}</table></div>'
+                '<p class="card-sub">*Persentil 5 sampai 95 tanaman tersebut pada dataset pelatihan.</p>',
+                unsafe_allow_html=True)
     if res["vals"]["rainfall"] < 20.21:
-        st.markdown('<div class="note">Curah hujan di bawah 20,2 mm berada di luar rentang data latih. '
-                    'Gunakan rata-rata curah hujan bulanan selama setahun agar hasil lebih mewakili kondisi lahan.</div>',
-                    unsafe_allow_html=True)
+        st.markdown('<div class="alert warning">Curah hujan di bawah 20,2 mm berada di luar rentang data latih. '
+                    'Gunakan rata-rata curah hujan bulanan selama setahun.</div>', unsafe_allow_html=True)
 
 
 def render_dataset_page(df, metadata):
-    page_header("Dataset pelatihan",
+    page_header("Dataset", "Dataset pelatihan",
                 "Model dilatih dengan Crop Recommendation Dataset dari Kaggle, berisi kondisi tanah dan iklim "
                 "untuk 22 jenis tanaman.")
     cols = st.columns(4)
@@ -475,7 +424,7 @@ def render_dataset_page(df, metadata):
              (len(metadata["feature_names"]), "parameter lahan"),
              (f"{int((1-metadata['test_size'])*100)} : {int(metadata['test_size']*100)}", "data latih : data uji")]
     for col, (v, t) in zip(cols, stats):
-        col.markdown(f'<div class="stat"><b>{v}</b><span>{t}</span></div>', unsafe_allow_html=True)
+        col.markdown(f'<div class="stat"><span>{t}</span><b>{v}</b></div>', unsafe_allow_html=True)
     st.write("")
 
     with st.container(border=True):
@@ -486,13 +435,13 @@ def render_dataset_page(df, metadata):
             d2 = df.assign(Tanaman=df["label"].map(translate_crop))
             order = d2.groupby("Tanaman")[feat].median().sort_values().index.tolist()
             fig = px.box(d2, x=feat, y="Tanaman", category_orders={"Tanaman": order},
-                         color_discrete_sequence=[C["tanah"] if PARAMS[feat][5] == "tanah" else C["hujan"]])
+                         color_discrete_sequence=[C["primary"]])
             fig.update_xaxes(title=f"{PARAMS[feat][0]} {('(' + PARAMS[feat][1] + ')') if PARAMS[feat][1] else ''}")
             fig.update_yaxes(title="")
             st.plotly_chart(plot_style(fig, 640), use_container_width=True, config={"displayModeBar": False})
         with tab2:
             cc = df["label"].map(translate_crop).value_counts().sort_index()
-            fig = go.Figure(go.Bar(x=cc.index, y=cc.values, marker_color=C["padi"]))
+            fig = go.Figure(go.Bar(x=cc.index, y=cc.values, marker_color=C["primary"]))
             fig.update_yaxes(title="Jumlah data")
             st.plotly_chart(plot_style(fig, 380), use_container_width=True, config={"displayModeBar": False})
             st.caption("Setiap tanaman memiliki 100 data, sehingga dataset seimbang.")
@@ -504,17 +453,17 @@ def render_dataset_page(df, metadata):
 
 
 def render_comparison_page(metrics, metadata):
-    page_header("Perbandingan model",
+    page_header("Perbandingan Model", "Perbandingan model",
                 "Random Forest dibandingkan dengan Naive Bayes dan Decision Tree pada 440 data uji yang sama.")
     names = {"random_forest": "Random Forest", "naive_bayes": "Naive Bayes", "decision_tree": "Decision Tree"}
-    colors = {"random_forest": C["padi"], "naive_bayes": C["hujan"], "decision_tree": C["tanah"]}
+    colors = {"random_forest": C["primary"], "naive_bayes": "#1E88E5", "decision_tree": "#8D6E63"}
 
     cols = st.columns(3)
     for col, (k, m) in zip(cols, metrics.items()):
         col.markdown(
-            f'<div class="stat" style="border-top:4px solid {colors[k]}"><span>{names[k]}</span>'
-            f'<b>{m["accuracy"]:.2f}%</b><span>accuracy data uji · validasi silang {m["cv_mean_accuracy"]:.2f} ± '
-            f'{m["cv_std_accuracy"]:.2f}</span></div>'.replace(".", ",").replace(" · ", "<br>"),
+            f'<div class="stat" style="border-left-color:{colors[k]}"><span>{names[k]}, accuracy data uji</span>'
+            f'<b>{m["accuracy"]:.2f}%</b><span>Validasi silang {m["cv_mean_accuracy"]:.2f} ± '
+            f'{m["cv_std_accuracy"]:.2f}%</span></div>'.replace(".", ","),
             unsafe_allow_html=True)
     st.write("")
 
@@ -540,7 +489,7 @@ def render_comparison_page(metrics, metadata):
         cm = np.array(metrics[choice]["confusion_matrix"])
         labels = [translate_crop(c) for c in metadata["class_labels"]]
         fig = go.Figure(go.Heatmap(
-            z=cm, x=labels, y=labels, colorscale=[[0, "#FFFFFF"], [0.05, C["padi_soft"]], [1, C["padi_dark"]]],
+            z=cm, x=labels, y=labels, colorscale=[[0, "#FFFFFF"], [0.05, "#DCEDDC"], [1, C["primary_dark"]]],
             showscale=False, text=np.where(cm > 0, cm, ""), texttemplate="%{text}",
             hovertemplate="Sebenarnya: %{y}<br>Prediksi: %{x}<br>Jumlah: %{z}<extra></extra>",
         ))
@@ -550,7 +499,7 @@ def render_comparison_page(metrics, metadata):
 
 
 def render_about_page(metrics, metadata):
-    page_header("Tentang sistem",
+    page_header("Tentang Sistem", "Tentang sistem",
                 "Alat bantu bagi Kelompok Tani Berkah Petani Mandiri, Dusun Kamal, Desa Giritengah, Kecamatan "
                 "Borobudur, untuk menilai kesesuaian lahan sebelum memilih tanaman.")
     a, b = st.columns(2, gap="large")
@@ -583,8 +532,7 @@ def render_about_page(metrics, metadata):
             (c3, "iklim", "Curah hujan", "BMKG, Stasiun Klimatologi DI Yogyakarta, rata-rata bulanan Juli 2025 sampai Juni 2026."),
         ]
         for col, grp, title, text in src:
-            col.markdown(f'<span class="group-chip {grp}">● {title}</span><p class="card-sub">{text}</p>',
-                         unsafe_allow_html=True)
+            col.markdown(f'<div class="src"><b>{title}</b>{text}</div>', unsafe_allow_html=True)
 
 
 if __name__ == "__main__":
