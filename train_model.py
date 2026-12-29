@@ -90,7 +90,7 @@ def train_and_evaluate():
     display_names = {
         "random_forest": "Random Forest",
         "naive_bayes": "Naive Bayes",
-        "decision_tree": "Decision Tree (C4.5)",
+        "decision_tree": "Decision Tree",
     }
 
     results = {}

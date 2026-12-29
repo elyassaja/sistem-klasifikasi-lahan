@@ -1373,7 +1373,7 @@
       }
     },
     "decision_tree": {
-      "display_name": "Decision Tree (C4.5)",
+      "display_name": "Decision Tree",
       "accuracy": 98.86,
       "precision": 98.94,
       "recall": 98.86,
