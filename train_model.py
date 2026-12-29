@@ -1,18 +1,9 @@
-"""
-Training pipeline untuk Sistem Klasifikasi Kesesuaian Lahan
-untuk Rekomendasi Jenis Tanaman menggunakan Algoritma Random Forest.
-
-Membandingkan 3 algoritma: Random Forest, Naive Bayes, Decision Tree (C4.5).
-Menyimpan model terlatih (.pkl) dan metrik evaluasi (metrics.json) yang
-akan dipakai oleh dashboard (app.py).
-"""
-
 import json
 import pickle
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")  # render tanpa GUI, aman dijalankan dari terminal
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -53,9 +44,6 @@ FEATURE_LABELS_ID = {
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
 
-# --- Konfigurasi MLflow ---
-# Semua hasil tracking disimpan lokal di folder mlruns/ (dibuat otomatis).
-# Lihat dashboard MLflow dengan menjalankan: mlflow ui
 MLFLOW_EXPERIMENT_NAME = "Klasifikasi Kesesuaian Lahan - Rekomendasi Tanaman"
 mlflow.set_tracking_uri(f"file:{BASE_DIR / 'mlruns'}")
 mlflow.set_experiment(MLFLOW_EXPERIMENT_NAME)
@@ -67,7 +55,6 @@ def load_data():
 
 
 def plot_confusion_matrix(cm, labels, title, save_path):
-    """Buat gambar confusion matrix untuk dilampirkan sebagai artifact MLflow."""
     fig, ax = plt.subplots(figsize=(10, 8))
     sns.heatmap(cm, annot=False, cmap="Greens", xticklabels=labels,
                 yticklabels=labels, ax=ax, cbar=True)
@@ -96,7 +83,7 @@ def train_and_evaluate():
         ),
         "naive_bayes": GaussianNB(),
         "decision_tree": DecisionTreeClassifier(
-            criterion="entropy", random_state=RANDOM_STATE  # C4.5-like (entropy-based)
+            criterion="entropy", random_state=RANDOM_STATE
         ),
     }
 
@@ -110,7 +97,6 @@ def train_and_evaluate():
     all_metrics = {}
     class_labels_sorted = sorted(y.unique())
 
-    # Parent run: menaungi ke-3 model supaya gampang dibandingkan di MLflow UI
     with mlflow.start_run(run_name="perbandingan_3_algoritma") as parent_run:
         mlflow.log_param("dataset", "Crop_recommendation.csv")
         mlflow.log_param("n_samples", len(df))
@@ -120,8 +106,6 @@ def train_and_evaluate():
         mlflow.log_param("features", ", ".join(FEATURE_NAMES))
 
         for key, model in models.items():
-            # Nested run: satu run terpisah per algoritma, tetap tercatat
-            # di bawah parent run yang sama supaya mudah dibandingkan
             with mlflow.start_run(run_name=display_names[key], nested=True):
                 model.fit(X_train, y_train)
                 y_pred = model.predict(X_test)
@@ -131,7 +115,7 @@ def train_and_evaluate():
                 rec = recall_score(y_test, y_pred, average="weighted", zero_division=0)
                 f1 = f1_score(y_test, y_pred, average="weighted", zero_division=0)
 
-                cv_scores = cross_val_score(model, X_train, y_train, cv=5, scoring="accuracy")  # hanya data latih
+                cv_scores = cross_val_score(model, X_train, y_train, cv=5, scoring="accuracy")
 
                 cm = confusion_matrix(y_test, y_pred, labels=class_labels_sorted)
                 report = classification_report(
@@ -150,7 +134,6 @@ def train_and_evaluate():
                     "classification_report": report,
                 }
 
-                # --- Logging ke MLflow ---
                 mlflow.set_tag("algorithm", display_names[key])
                 mlflow.log_params(model.get_params())
                 mlflow.log_metrics({
@@ -162,7 +145,6 @@ def train_and_evaluate():
                     "cv_std_accuracy": cv_scores.std(),
                 })
 
-                # simpan gambar confusion matrix sebagai artifact
                 cm_path = OUTPUTS_DIR / f"confusion_matrix_{key}.png"
                 plot_confusion_matrix(
                     cm, class_labels_sorted,
@@ -170,10 +152,8 @@ def train_and_evaluate():
                 )
                 mlflow.log_artifact(str(cm_path), artifact_path="confusion_matrix")
 
-                # simpan model ke MLflow (tercatat versi & bisa di-load ulang)
                 mlflow.sklearn.log_model(model, artifact_path="model")
 
-                # simpan model juga sebagai .pkl biasa (dipakai dashboard Streamlit)
                 with open(MODELS_DIR / f"{key}.pkl", "wb") as f:
                     pickle.dump(model, f)
 
@@ -184,12 +164,10 @@ def train_and_evaluate():
                       f"Recall={rec*100:.2f}%  F1={f1*100:.2f}%  "
                       f"CV(5-fold)={cv_scores.mean()*100:.2f}% (+/-{cv_scores.std()*100:.2f}%)")
 
-        # ringkasan perbandingan juga dicatat di parent run
         best_key = max(all_metrics, key=lambda k: all_metrics[k]["accuracy"])
         mlflow.log_metric("best_accuracy", all_metrics[best_key]["accuracy"])
         mlflow.set_tag("best_model", display_names[best_key])
 
-    # Feature importance (dari Random Forest, model utama)
     rf_model = results["random_forest"]
     importances = rf_model.feature_importances_
     feature_importance = sorted(
@@ -203,7 +181,6 @@ def train_and_evaluate():
         reverse=True,
     )
 
-    # class labels & label encoder info
     class_labels = sorted(y.unique().tolist())
 
     metadata = {

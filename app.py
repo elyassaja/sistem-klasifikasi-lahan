@@ -1,11 +1,3 @@
-"""
-Sistem Klasifikasi Kesesuaian Lahan untuk Rekomendasi Jenis Tanaman
-Menggunakan Algoritma Random Forest
-
-Dashboard skripsi S1 Informatika — Universitas AMIKOM Yogyakarta.
-Jalankan dengan: streamlit run app.py
-"""
-
 import json
 import pickle
 from pathlib import Path
@@ -21,9 +13,6 @@ MODELS_DIR = BASE_DIR / "models"
 OUTPUTS_DIR = BASE_DIR / "outputs"
 DATA_PATH = BASE_DIR / "data" / "Crop_recommendation.csv"
 
-# ----------------------------------------------------------------------
-# Warna & tipografi
-# ----------------------------------------------------------------------
 C = {
     "bg": "#F4F6F8",
     "ink": "#212529",
@@ -49,7 +38,6 @@ CROP_TRANSLATION = {
     "coconut": "Kelapa", "cotton": "Kapas", "jute": "Goni", "coffee": "Kopi",
 }
 
-# Parameter: (label, satuan, min, max, step, kelompok)
 PARAMS = {
     "N": ("Nitrogen (N)", "mg/kg", 0.0, 140.0, 1.0, "tanah"),
     "P": ("Fosfor (P)", "mg/kg", 5.0, 145.0, 1.0, "tanah"),
@@ -61,8 +49,6 @@ PARAMS = {
 }
 FEATURE_ORDER = ["N", "P", "K", "temperature", "humidity", "ph", "rainfall"]
 
-# Data lima titik lahan Kelompok Tani BPM (BPP Kec. Borobudur, 4 Juni 2026)
-# Curah hujan: rata-rata bulanan Juli 2025–Juni 2026, Stasiun Klimatologi DI Yogyakarta
 LAHAN_BPM = {
     "Titik 1 (sawah utara)": dict(N=84, P=47, K=41, temperature=25.2, humidity=82.0, ph=5.7, rainfall=213.4),
     "Titik 2 (sawah tengah)": dict(N=78, P=51, K=38, temperature=25.6, humidity=80.5, ph=5.9, rainfall=213.4),
@@ -80,9 +66,6 @@ st.set_page_config(
 )
 
 
-# ----------------------------------------------------------------------
-# Gaya
-# ----------------------------------------------------------------------
 CSS = f"""
 <style>
 html, body, [class*="css"], .stApp, .stMarkdown, button, input, select, textarea {{
@@ -194,9 +177,6 @@ def plot_style(fig, height=360):
     return fig
 
 
-# ----------------------------------------------------------------------
-# Data
-# ----------------------------------------------------------------------
 @st.cache_resource
 def load_models():
     models = {}
@@ -221,7 +201,6 @@ def load_dataset():
 
 @st.cache_data
 def crop_ranges(df):
-    """Kisaran umum (persentil 5–95) setiap parameter per tanaman."""
     q = df.groupby("label")[FEATURE_ORDER].quantile([0.05, 0.95])
     med = df.groupby("label")[FEATURE_ORDER].median()
     return q, med
@@ -240,9 +219,6 @@ def page_header(crumb, title, text):
                 f'<p class="page-desc">{text}</p>', unsafe_allow_html=True)
 
 
-# ----------------------------------------------------------------------
-# Halaman
-# ----------------------------------------------------------------------
 def main():
     st.markdown(CSS, unsafe_allow_html=True)
     models = load_models()
@@ -250,7 +226,6 @@ def main():
     metrics, metadata = data["metrics"], data["metadata"]
     df = load_dataset()
 
-    # Navigasi atas (menggantikan sidebar, nyaman di laptop maupun HP)
     st.markdown('<div class="navbar"><div class="title">Sistem Klasifikasi Kesesuaian Lahan</div>'
                 '<div class="inst">Kelompok Tani Berkah Petani Mandiri, Kecamatan Borobudur</div></div>',
                 unsafe_allow_html=True)
